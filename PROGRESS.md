@@ -3,7 +3,7 @@
 The AI agent updates this at the end of each session. Read it first.
 
 **Current stage:** 1, Data engine
-**Current exercise:** 04
+**Current exercise:** 05
 
 ## Where things stand
 
@@ -21,8 +21,14 @@ The AI agent updates this at the end of each session. Read it first.
   with the target position could tell the two apart.
 - Small leftover in 03: docstring step 3 reads as if `start` only resets when
   the stretch was long enough. It resets on every change.
-- Next: merge PR #2 for 03, then start 04 on a new branch from `dev`.
-  Warm up with `count_missing_frames`.
+- Finished 04. `split_episodes` has 5 passing tests. It raises an error when an
+  episode number comes back later, so no rows are silently lost.
+- Can explain why `start = i + 1` keeps two episodes from sharing a row.
+- Knows `split_episodes` does not warn about a missing episode number. That
+  would be a separate check.
+- In 04 the code came before the tests. Next time, write the tests first.
+- Next: merge the PR for 04, then start 05 on a new branch from `dev`.
+  Warm up with `count_missing_frames`. It was skipped on 2026-12-28.
 
 ## Review list
 
@@ -34,6 +40,7 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | `find_time_gaps` | 2027-01-04 | 1 |
 | `count_missing_frames` | 2026-12-26 | 0 |
 | `find_frozen_runs` | 2026-12-31 | 0 |
+| `split_episodes` | 2026-12-31 | 0 |
 
 ## Session log
 
@@ -42,3 +49,4 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | 2026-12-23 | 01 | Yes | 3 | Testing that a function raises an error |
 | 2026-12-23 | 02 | Yes | 4 | Testing for an error, and doing the math on one pair at a time |
 | 2026-12-28 | 03 | Yes | 4 | Saving a stretch before moving on, and only if it is long enough |
+| 2026-12-28 | 04 | Yes | 4 | Handling an empty list, and testing both places that raise the error |
