@@ -1,5 +1,6 @@
 from src.checks import find_time_gaps
 from src.checks import count_missing_frames
+from src.checks import find_frozen_runs
 
 import pytest
 
@@ -35,4 +36,13 @@ def test_missing_frames():
 
 def test_duplicate_frame():
     assert count_missing_frames([0.0, 0.1, 0.1, 0.3], fps=10) == 1
-    
+
+#Frozen run tests 
+def test_frozen_frames():
+    assert find_frozen_runs([2,3,4,4,4,5,6,7,7], min_length=2) == [(2,4),(7,8)]
+def test_no_frozen_frame():
+    assert find_frozen_runs([2,3,4,5,6,7], min_length=2) == []
+def test_minLength_frames():
+    assert find_frozen_runs([2,3,4,4,4,5,6,7,7], min_length=3) == [(2,4)]
+def test_missing_frozen_frames():
+    assert find_frozen_runs([], min_length=2) == []

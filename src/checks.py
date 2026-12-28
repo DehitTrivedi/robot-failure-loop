@@ -27,3 +27,26 @@ def count_missing_frames(timestamps, fps):
         steps=round((b - a)*fps)       #For each consecutive timestamps take a difference, multiply the difference by fps and then round the difference to get the steps 
         total_lost += max(0, steps -1) #Frames lost is one less than the steps, Frames lost = step - 1
     return total_lost                  #Return the total frames lost at end 
+
+def find_frozen_runs(values, min_length):
+    """
+    1. Start at index 0 and loop through values comparing each item with the next.
+    2. When the value changes, check if the run length is >= min_length.
+    3. If it is, append (start, i) to results, then reset start = i + 1 for the next run.
+    4. After the loop, check the final run (len(values) - start >= min_length) and append (start, len(values) - 1) if it qualifies.
+    5. Returns a list of inclusive (start, end) tuples: [(s1, e1), (s2, e2), ..., (sn, en)].
+    6. If values is empty, returns [].
+    """
+    results = []
+    start = 0
+
+    for i in range(len(values) - 1):
+        if values[i] != values[i + 1]:
+            if (i - start + 1) >= min_length:
+                results.append((start, i))
+            start = i + 1
+
+    if values and (len(values) - start) >= min_length:
+        results.append((start, len(values) - 1))
+
+    return results
