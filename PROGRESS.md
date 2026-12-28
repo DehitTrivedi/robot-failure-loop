@@ -3,7 +3,7 @@
 The AI agent updates this at the end of each session. Read it first.
 
 **Current stage:** 1, Data engine
-**Current exercise:** 03
+**Current exercise:** 04
 
 ## Where things stand
 
@@ -15,7 +15,14 @@ The AI agent updates this at the end of each session. Read it first.
 - From 02 on, each exercise gets its own branch and is merged with a PR.
 - Finished 02. `count_missing_frames` rounds each step, and never counts a pair
   as less than 0 lost, so a duplicate frame cannot hide a lost one.
-- Next: merge the PR for 02, then start 03 on a new branch from `dev`.
+- Finished 03. `find_frozen_runs` has 4 passing tests. Can explain why the last
+  stretch needs its own check after the loop.
+- Knows a frozen value can also be a robot standing still on purpose. Comparing
+  with the target position could tell the two apart.
+- Small leftover in 03: docstring step 3 reads as if `start` only resets when
+  the stretch was long enough. It resets on every change.
+- Next: merge PR #2 for 03, then start 04 on a new branch from `dev`.
+  Warm up with `count_missing_frames`.
 
 ## Review list
 
@@ -24,8 +31,9 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 
 | Function | Next review | Clean rewrites |
 |---|---|---|
-| `find_time_gaps` | 2026-12-26 | 0 |
+| `find_time_gaps` | 2027-01-04 | 1 |
 | `count_missing_frames` | 2026-12-26 | 0 |
+| `find_frozen_runs` | 2026-12-31 | 0 |
 
 ## Session log
 
@@ -33,3 +41,4 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 |---|---|---|---|---|
 | 2026-12-23 | 01 | Yes | 3 | Testing that a function raises an error |
 | 2026-12-23 | 02 | Yes | 4 | Testing for an error, and doing the math on one pair at a time |
+| 2026-12-28 | 03 | Yes | 4 | Saving a stretch before moving on, and only if it is long enough |
