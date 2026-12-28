@@ -1,6 +1,7 @@
 from src.checks import find_time_gaps
 from src.checks import count_missing_frames
 from src.checks import find_frozen_runs
+from src.checks import split_episodes
 
 import pytest
 
@@ -40,9 +41,30 @@ def test_duplicate_frame():
 #Frozen run tests 
 def test_frozen_frames():
     assert find_frozen_runs([2,3,4,4,4,5,6,7,7], min_length=2) == [(2,4),(7,8)]
+
 def test_no_frozen_frame():
     assert find_frozen_runs([2,3,4,5,6,7], min_length=2) == []
+
 def test_minLength_frames():
     assert find_frozen_runs([2,3,4,4,4,5,6,7,7], min_length=3) == [(2,4)]
+
 def test_missing_frozen_frames():
     assert find_frozen_runs([], min_length=2) == []
+
+#Episode Index test 
+def test_split_episodes_normal():
+    assert split_episodes([0,0,1,1,1,2]) == {0: (0,1), 1: (2,4), 2: (5,5)}
+
+def test_split_episodes_empty():
+    assert split_episodes([]) == {}
+
+def test_split_episodes_single_row():
+    assert split_episodes([5]) == {5: (0,0)}
+
+def test_split_episodes_repeated_episode():
+    with pytest.raises(ValueError, match="Duplicate non-contiguous episode: 0"):
+        split_episodes([0,0,1,1,0])
+
+def test_split_episodes_repeated_episode_in_middle():
+    with pytest.raises(ValueError, match="Duplicate non-contiguous episode: 0"):
+        split_episodes([0, 0, 1, 1, 0, 2])

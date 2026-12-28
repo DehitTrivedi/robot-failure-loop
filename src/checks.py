@@ -50,3 +50,34 @@ def find_frozen_runs(values, min_length):
         results.append((start, len(values) - 1))
 
     return results
+
+def split_episodes(episode_index):
+    """
+    1. Start with an empty dictionary `results = {}` and `start = 0`.
+    2. Loop through `episode_index` comparing each row (`i`) with the next (`i + 1`).
+    3. When the episode changes (`episode_index[i] != episode_index[i + 1]`):
+       - If the episode number is already in `results`, raise a ValueError (no non-contiguous duplicates).
+       - Otherwise, save `results[episode] = (start, i)` and reset `start = i + 1`.
+    4. After the loop, if `episode_index` is not empty, handle the last episode the same way
+       (check for duplicate key, then save `results[last_episode] = (start, len(episode_index) - 1)`).
+    5. Return `results` — a dictionary mapping `{episode: (start, end)}`, or `{}` if the input is empty.
+    """
+    if not episode_index:
+        return {}
+    results = {}
+    start = 0
+
+    for i in range(len(episode_index) - 1):
+        if episode_index[i] != episode_index[i+1]:
+            episode = episode_index[i]
+            if episode in results:
+                raise ValueError(f"Duplicate non-contiguous episode: {episode}")
+            results[episode] = (start,i)
+            start = i + 1
+
+    last_episode = episode_index[-1]
+    if last_episode in results:
+        raise ValueError(f"Duplicate non-contiguous episode: {last_episode}")
+    results[last_episode] = (start, len(episode_index) - 1)
+
+    return results
