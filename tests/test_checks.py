@@ -2,6 +2,7 @@ from src.checks import find_time_gaps
 from src.checks import count_missing_frames
 from src.checks import find_frozen_runs
 from src.checks import split_episodes
+from src.checks import find_bad_starts
 
 import pytest
 
@@ -68,3 +69,27 @@ def test_split_episodes_repeated_episode():
 def test_split_episodes_repeated_episode_in_middle():
     with pytest.raises(ValueError, match="Duplicate non-contiguous episode: 0"):
         split_episodes([0, 0, 1, 1, 0, 2])
+
+#Test for Bad Starts 
+def test_find_bad_starts_all_good():
+    assert find_bad_starts([0.0, 0.1, 0.2, 0.0, 0.1, 0.05],[0, 0, 0, 1, 1, 2], fps=10) == []
+
+def test_find_bad_starts_catches_first_and_later():
+    assert find_bad_starts([0.5, 0.6, 0.0, 0.1, 1.2, 1.3],[0, 0, 1, 1, 2, 2], fps=10) == [0,2]
+
+def test_find_bad_starts_empty():
+    assert find_bad_starts([],[], fps=10) == []
+
+def test_find_bad_starts_negative_timestamp():
+    assert find_bad_starts([-0.5, 0.0, 0.0], [0, 0, 1], fps=10) == [0]
+
+def test_find_bad_starts_mismatches_lengths():
+    with pytest.raises(ValueError):
+        find_bad_starts([0.0, 0.1], [0], fps=10)
+
+def test_find_bad_starts_one_frame_lost():
+    assert find_bad_starts([0.1, 0.2, 0.0, 0.1], [0, 0, 1, 1], fps=10) == [0]
+
+def test_find_bad_starts_zero_fps_raises():
+    with pytest.raises(ValueError):
+        find_bad_starts([0.0, 0.1], [0, 0], fps = 0)

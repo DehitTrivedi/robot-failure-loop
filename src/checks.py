@@ -81,3 +81,28 @@ def split_episodes(episode_index):
     results[last_episode] = (start, len(episode_index) - 1)
 
     return results
+
+def find_bad_starts(timestamps, episode_index, fps):
+    """
+    Function to find the bad starts to the episode - Returns list of episode index with a bad start 
+
+    1. validate that fps > 0 and both list have same length
+    2. Use split_episodes to get the episode_index and the start index. 
+    3. For each episode check if the abs(timestamps[start]) > 1/(2*fps) 
+    4. If it is outside of the threshold, append the episode index to bad_starts
+    5. Return bad_starts list []
+    """
+    if fps <= 0:
+        raise ValueError("fps must be positive")
+    if len(timestamps) != len(episode_index):
+        raise ValueError("timestamps and the episode_index must be of same length")
+
+    threshold = 1/(2*fps)
+    episodes = split_episodes(episode_index)
+    bad_starts = []
+
+    for episode, (start, _end) in episodes.items():
+        if abs(timestamps[start]) > threshold:
+            bad_starts.append(episode)
+
+    return bad_starts
