@@ -31,9 +31,16 @@ The AI agent updates this at the end of each session. Read it first.
 - Can explain the half frame threshold: a full frame misses one lost frame.
 - Chose to make `fps` required, because a default of 10 hid a lost frame at 30 fps.
 - Knows `find_bad_starts` cannot see an episode that lost all of its frames.
-- Next: merge the PR for 05, then start 06 on a new branch from `dev`.
-  Warm up with `count_missing_frames`. On 2026-12-29 it was described in words
-  but not written as code, so it is still due.
+- Started 06 on branch `exercise-06-load-recording`. `load_columns` has 5 passing
+  tests, written before the code, and it reads the real PushT file (25,650 rows).
+- It reads the schema first, so a wrong path or column name fails before any data
+  is loaded. Removed a special case for empty `names` because it was not needed.
+- 06 is not finished. Still to do: the script that runs the checks on every PushT
+  episode, the real numbers in `NOTES.md`, and three explain questions: why a
+  wrong path with empty `names` raises an error, what `.to_pylist()` does, and
+  what goes wrong with a very large file.
+- Next: answer those questions, then write the script. Open the PR when 06 is done.
+  The warm up with `count_missing_frames` was skipped, so it is still due.
 
 ## Review list
 
@@ -47,6 +54,7 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | `find_frozen_runs` | 2026-12-31 | 0 |
 | `split_episodes` | 2026-12-31 | 0 |
 | `find_bad_starts` | 2027-01-01 | 0 |
+| `load_columns` | 2027-01-02 | 0 |
 
 ## Session log
 
@@ -57,3 +65,4 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | 2026-12-28 | 03 | Yes | 4 | Saving a stretch before moving on, and only if it is long enough |
 | 2026-12-28 | 04 | Yes | 4 | Handling an empty list, and testing both places that raise the error |
 | 2026-12-29 | 05 | Yes | 3 | Telling the episode number apart from its start row |
+| 2026-12-30 | 06 | Partly | 3 | Returning a dictionary, and making the test tell our error from pyarrow's |
