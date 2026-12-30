@@ -3,7 +3,7 @@
 The AI agent updates this at the end of each session. Read it first.
 
 **Current stage:** 1, Data engine
-**Current exercise:** 06
+**Current exercise:** 07
 
 ## Where things stand
 
@@ -35,12 +35,19 @@ The AI agent updates this at the end of each session. Read it first.
   tests, written before the code, and it reads the real PushT file (25,650 rows).
 - It reads the schema first, so a wrong path or column name fails before any data
   is loaded. Removed a special case for empty `names` because it was not needed.
-- 06 is not finished. Still to do: the script that runs the checks on every PushT
-  episode, the real numbers in `NOTES.md`, and three explain questions: why a
-  wrong path with empty `names` raises an error, what `.to_pylist()` does, and
-  what goes wrong with a very large file.
-- Next: answer those questions, then write the script. Open the PR when 06 is done.
-  The warm up with `count_missing_frames` was skipped, so it is still due.
+- Finished 06. `scripts/check_pusht.py` runs four checks on all 206 PushT episodes.
+  It found 0 bad starts, 0 time gaps, 0 missing frames and 0 frozen runs (limit 10).
+- The script names the episode and the file rows of each problem. Tested by breaking
+  the data in memory: a freeze, 2 lost frames and a lost first frame were all found.
+- Can explain that a slice row becomes a file row with `start + i`, and that a gap
+  index is the first row after the lost frames.
+- The notes for 06 are in a paper notebook, not in `NOTES.md`. The agent has not
+  seen them.
+- Still open from 06, three explain questions about `load_columns`: why a wrong path
+  with empty `names` raises an error, what `.to_pylist()` does, and what goes wrong
+  with a very large file.
+- Next: ask those three questions, then start 07 on a new branch. The warm up with
+  `count_missing_frames` was skipped, so it is still due.
 
 ## Review list
 
@@ -65,4 +72,4 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | 2026-12-28 | 03 | Yes | 4 | Saving a stretch before moving on, and only if it is long enough |
 | 2026-12-28 | 04 | Yes | 4 | Handling an empty list, and testing both places that raise the error |
 | 2026-12-29 | 05 | Yes | 3 | Telling the episode number apart from its start row |
-| 2026-12-30 | 06 | Partly | 3 | Returning a dictionary, and making the test tell our error from pyarrow's |
+| 2026-12-30 | 06 | Yes | 4 | Returning a dictionary, making the test tell our error from pyarrow's, and keeping the evidence, not just a total |
