@@ -3,6 +3,7 @@ from src.checks import count_missing_frames
 from src.checks import find_frozen_runs
 from src.checks import split_episodes
 from src.checks import find_bad_starts
+from src.checks import find_out_of_range
 
 import pytest
 
@@ -93,3 +94,45 @@ def test_find_bad_starts_one_frame_lost():
 def test_find_bad_starts_zero_fps_raises():
     with pytest.raises(ValueError):
         find_bad_starts([0.0, 0.1], [0, 0], fps = 0)
+
+# Out of range tests
+def test_find_out_of_range_mixed_and_multiple_bad_values():
+    # D ([13, -5]) has two bad values but should only appear once
+    points = [[1, 2], [4, 12], [7, 7], [13, -5]]
+    assert find_out_of_range(points, low=0, high=10) == [1, 3]
+
+
+def test_find_out_of_range_boundaries_are_inside():
+    points = [[0, 10], [0, 0], [10, 10], [3, 10]]
+    assert find_out_of_range(points, low=0, high=10) == []
+
+
+def test_find_out_of_range_barely_outside():
+    points = [[6, 10.1], [-0.01, 5]]
+    assert find_out_of_range(points, low=0, high=10) == [0, 1]
+
+
+def test_find_out_of_range_empty():
+    assert find_out_of_range([], low=0, high=10) == []
+
+
+def test_find_out_of_range_higher_dimensions():
+    # Works for 6-joint robot arms, not just 2D [x, y]
+    points = [
+        [3, 5, 2, 8, 9, 1],
+        [3, 5, 2, 8, 14, 1],
+    ]
+    assert find_out_of_range(points, low=0, high=10) == [1]
+
+
+def test_find_out_of_range_negative_bounds():
+    points = [[-5, -2], [-10, -1], [-11, -5], [-5, 0]]
+    assert find_out_of_range(points, low=-10, high=-1) == [2, 3]
+
+def test_find_out_of_range_mismatched_point_sizes_raises():
+    with pytest.raises(ValueError):
+        find_out_of_range([[1, 2], [3, 4, 5]], low=0, high=10)
+
+def test_find_out_of_range_nan_is_flagged():
+    points = [[1, 2], [float("nan"), 5], [7, 7]]
+    assert find_out_of_range(points, low=0, high=10) == [1]
