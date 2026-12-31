@@ -3,7 +3,7 @@
 The AI agent updates this at the end of each session. Read it first.
 
 **Current stage:** 1, Data engine
-**Current exercise:** 07
+**Current exercise:** 08
 
 ## Where things stand
 
@@ -43,11 +43,21 @@ The AI agent updates this at the end of each session. Read it first.
   index is the first row after the lost frames.
 - The notes for 06 are in a paper notebook, not in `NOTES.md`. The agent has not
   seen them.
-- Still open from 06, three explain questions about `load_columns`: why a wrong path
-  with empty `names` raises an error, what `.to_pylist()` does, and what goes wrong
-  with a very large file.
-- Next: ask those three questions, then start 07 on a new branch. The warm up with
-  `count_missing_frames` was skipped, so it is still due.
+- The owner reports that the three open `load_columns` questions were answered on
+  2026-12-30, along with a clean `count_missing_frames` rewrite. The agent has no
+  record of the answers.
+- Finished 07 on branch `exercise-07-out-of-range`. `find_out_of_range` has 8 passing
+  tests, written before the code. The `nan` test was added after a hint.
+- Can explain how `any` stops at the first bad value, so an index is saved only once.
+  Knew which test fails with `val < low or val > high`, but needed the reason explained:
+  every comparison with `nan` is False.
+- Knows it can mislead without an error: swapped or `nan` limits flag every point, and
+  empty points look fine.
+- PushT limits are 0 and 512, from the environment source code, not from the data. Limits
+  copied from the data can never flag anything. The real file has 0 points out of range.
+- Small leftover in 07: the docstring does not say that `nan` is flagged.
+- `find_out_of_range` is not in `scripts/check_pusht.py` yet.
+- Next: start 08 on a new branch. `find_frozen_runs` and `split_episodes` are due.
 
 ## Review list
 
@@ -57,11 +67,12 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | Function | Next review | Clean rewrites |
 |---|---|---|
 | `find_time_gaps` | 2027-01-04 | 1 |
-| `count_missing_frames` | 2026-12-26 | 0 |
+| `count_missing_frames` | 2027-01-06 | 1 |
 | `find_frozen_runs` | 2026-12-31 | 0 |
 | `split_episodes` | 2026-12-31 | 0 |
 | `find_bad_starts` | 2027-01-01 | 0 |
 | `load_columns` | 2027-01-02 | 0 |
+| `find_out_of_range` | 2027-01-03 | 0 |
 
 ## Session log
 
@@ -73,3 +84,4 @@ Review after 3 days, then 7, then 21. After three clean rewrites, remove the row
 | 2026-12-28 | 04 | Yes | 4 | Handling an empty list, and testing both places that raise the error |
 | 2026-12-29 | 05 | Yes | 3 | Telling the episode number apart from its start row |
 | 2026-12-30 | 06 | Yes | 4 | Returning a dictionary, making the test tell our error from pyarrow's, and keeping the evidence, not just a total |
+| 2026-12-31 | 07 | Yes | 2 | Handling `nan` |

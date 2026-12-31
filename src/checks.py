@@ -106,3 +106,25 @@ def find_bad_starts(timestamps, episode_index, fps):
             bad_starts.append(episode)
 
     return bad_starts
+
+def find_out_of_range(points, low, high):
+    """
+    Function to return the indices of points that are out of bound
+    1. Start with an empty list and make sure the size of all point is same
+    2. If the points is empty return empty list
+    3. then check all the values for each point, if there are lower or higher than our limit 
+    4. if the point is out of bound, add that index to the list 
+    5. return the list of indexs for which the points were out of bound
+    """
+    out_of_range = []
+    if not points:
+        return out_of_range
+
+    expected_size = len(points[0])
+    for i, point in enumerate(points):
+        if len(point) != expected_size:
+            raise ValueError("All points must have the same size")
+        if any(not (low <= val <= high) for val in point):
+            out_of_range.append(i)
+
+    return out_of_range
